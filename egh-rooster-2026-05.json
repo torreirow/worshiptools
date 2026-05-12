@@ -1,0 +1,413 @@
+[
+  {
+    "date": "2026-07-05",
+    "service_id": "dce6d0ef-abd5-4e99-b597-cb1a74d6b71c",
+    "service_name": "Team 2 - onbekend",
+    "notes": "Team 2",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Matthijs Meijer"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Lucas Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Henk Kelder",
+          "Jan Peter Kelder"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07-12",
+    "service_id": "a19997f5-10ac-4487-b357-e86742685a9b",
+    "service_name": "Team 3 - Michael van Dijk",
+    "notes": "Team 3",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Henk van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Boaz van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in ’t Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "J.T. De Haan",
+          "Mark Dollekamp"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07-19",
+    "service_id": "c0796bf0-a3dd-414f-b182-06460ffeb311",
+    "service_name": "Team 1 - Caroline vd Vegt",
+    "notes": "Team 1\nZomervakantie",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Michaël van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "László Schouten"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Jeff Van Ark"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Florianne Reitsma",
+          "Wieteke Meijer",
+          "Edith Van Dijk"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07-26",
+    "service_id": "01514969-584a-43d7-b546-7b082a726e77",
+    "service_name": "Team 2 - Bertwin",
+    "notes": "Team 2\nZomervakantie\nProjectcollecte: Open Doors",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Bertwin Wijnholds"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Jadon Hali"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in ’t Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Henk Kelder",
+          "Jan Peter Kelder"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-06-07",
+    "service_id": "32de1d8f-f2b0-4581-94d7-07ccd00fcb47",
+    "service_name": "Team 1 - Willem Ouweneel",
+    "notes": "Team 1",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Henk van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Lucas Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Florianne Reitsma",
+          "Wieteke Meijer",
+          "Edith Van Dijk"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-06-14",
+    "service_id": "e5e2a1d6-c7c8-458d-93c8-6411f6ee71ae",
+    "service_name": "Team 2 - Aaron Routledge. Message UK",
+    "notes": "Team 2\nVERTALER NODIG",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Aron van Stralen"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Boaz van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in ’t Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Henk Kelder",
+          "Jan Peter Kelder"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-06-21",
+    "service_id": "bc596d3f-8d1a-4d1e-a8d3-68880cea347b",
+    "service_name": "Team 3 - Michael van Dijk",
+    "notes": "Team 3\nBekkeringwordt vergaderruimte\nCrèche in ontmoetingsruimte",
+    "assignments": [
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "László Schouten"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "J.T. De Haan",
+          "Mark Dollekamp"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-06-28",
+    "service_id": "7ce06886-72e1-460a-ae1c-714ec76c76a2",
+    "service_name": "Team 1 - Cor van Stralen",
+    "notes": "Team 1\nProjectcollecte: Fam. Baarsen",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": [
+          "Cor van Stralen"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Chris Reitsma"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Jadon Hali"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in ’t Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Florianne Reitsma",
+          "Wieteke Meijer",
+          "Edith Van Dijk"
+        ]
+      }
+    ]
+  }
+]

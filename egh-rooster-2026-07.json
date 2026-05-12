@@ -1,0 +1,207 @@
+[
+  {
+    "date": "2026-07-05",
+    "service_id": "d9077219-2cf8-49c0-b01c-d715e4cef5ac",
+    "service_name": "Team 2 - onbekend",
+    "notes": "Team 2",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Matthijs Meijer"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Lucas Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Henk Kelder",
+          "Jan Peter Kelder"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07-12",
+    "service_id": "c6a0d0e4-03a5-46f1-ab7b-fbee0d4606f5",
+    "service_name": "Team 3 - Michael van Dijk",
+    "notes": "Team 3",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Henk van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Boaz van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in ’t Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "J.T. De Haan",
+          "Mark Dollekamp"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07-19",
+    "service_id": "e62471cd-73e2-49b5-b6c2-17920710855c",
+    "service_name": "Team 1 - Caroline vd Vegt",
+    "notes": "Team 1\nZomervakantie",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Michaël van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "László Schouten"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Jeff Van Ark"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Florianne Reitsma",
+          "Wieteke Meijer",
+          "Edith Van Dijk"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07-26",
+    "service_id": "c1617796-0ff6-4ff0-b1f4-af2b6b9ee150",
+    "service_name": "Team 2 - Bertwin",
+    "notes": "Team 2\nZomervakantie\nProjectcollecte: Open Doors",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Bertwin Wijnholds"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Jadon Hali"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in ’t Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Henk Kelder",
+          "Jan Peter Kelder"
+        ]
+      }
+    ]
+  }
+]

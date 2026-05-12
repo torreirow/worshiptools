@@ -1,0 +1,54 @@
+[
+  {
+    "date": "2026-07-19",
+    "service_id": "5ecfa57d-a902-42a6-8dda-b9d98deabb2f",
+    "service_name": "Team 1 - Caroline vd Vegt",
+    "notes": "Team 1\nZomervakantie",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Michaël van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "László Schouten"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Jeff Van Ark"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Florianne Reitsma",
+          "Wieteke Meijer",
+          "Edith Van Dijk"
+        ]
+      }
+    ]
+  }
+]
