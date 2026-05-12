@@ -70,8 +70,12 @@ WT_HELP_SCRIPT
               cat > "$_WT_DIR/.zshrc" << 'WT_ZSHRC'
 [[ -f "$HOME/.zshrc" ]] && source "$HOME/.zshrc"
 unset ZDOTDIR
+PROMPT="%F{208}(nix-dev)%f $PROMPT"
 WT_ZSHRC
               export ZDOTDIR="$_WT_DIR"
+              ;;
+            */bash)
+              export PS1="\[\e[38;5;208m\](nix-dev)\[\e[0m\] ''${PS1:-\\$ }"
               ;;
           esac
 
