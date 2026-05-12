@@ -50,14 +50,108 @@ Voorbeeld output:
 === EGH Upcoming Services (7) ===
 
 📅 zo 17 mei 2026 10:00
-   Team 1 - Simeon van Dam  [Zondagmorgen]
-   5b557006-2c57-4dec-9e58-675cfb542654
+   Team 1 - Voornaam Achternaam  [Zondagmorgen]
+   xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
    Songs: 9  ✅ 8  ⏳ 0  ❌ 2
 ```
 
 ---
 
-### Stap 3 — Dienst kopiëren
+### Stap 3 — Leden bekijken
+
+```bash
+nix develop --command python list_members.py
+```
+
+Toont alle leden van de EGH organisatie met naam en user-ID, gesorteerd op achternaam.
+
+Voorbeeld output:
+```
+=== EGH Leden (45) ===
+
+xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  Voornaam Achternaam
+...
+```
+
+---
+
+### Stap 4 — Teams bekijken
+
+```bash
+nix develop --command python list_teams.py
+```
+
+Toont alle actieve vaste Teams met naam, team-ID en rollen (inclusief rol-IDs).
+
+Voorbeeld output:
+```
+=== EGH Teams (4) ===
+
+Worship Team
+  ID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  - Worship Leader  (yyyyyyyy-...)
+  - Zang  (zzzzzzzz-...)
+  ...
+```
+
+---
+
+### Stap 5 — Personen toewijzen aan een dienst
+
+```bash
+nix develop --command python assign_service.py <assignments.json>
+```
+
+Wijst personen toe aan rollen in één of meerdere diensten op basis van een JSON-bestand.
+De toewijzing is idempotent: het script opnieuw draaien veroorzaakt geen duplicaten.
+
+Maak een JSON-bestand aan (zie `assignments.example.json` als referentie):
+
+```json
+[
+  {
+    "service_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Gitaar",
+        "persons": ["Voornaam Achternaam", "Voornaam Achternaam"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": ["Voornaam Achternaam"]
+      }
+    ]
+  }
+]
+```
+
+Team- en rolnamen moeten exact overeenkomen met WorshipTools (zie `list_teams.py`).
+Persoonsnamen moeten overeenkomen met `list_members.py` output.
+
+Voorbeeld output:
+```
+Loading members...
+  45 members loaded
+Loading teams and roles...
+  4 teams loaded
+
+Service: xxxxxxxx-... (2026-05-17)
+  Worship Team / Gitaar
+    OK   Voornaam Achternaam
+    OK   Voornaam Achternaam
+  Tech Team / Media
+    OK   Voornaam Achternaam
+
+Done: 3 assigned, 0 errors
+```
+
+> Na het toewijzen gebruik je de WorshipTools webapp om uitnodigingen te versturen.
+
+---
+
+### Stap 6 — Dienst kopiëren
 
 ```bash
 nix develop --command python copy_service.py <source_id> <YYYY-MM-DD>
@@ -72,7 +166,7 @@ Kopieert een bestaande dienst naar een nieuwe datum. De service items (songs, cu
 Voorbeeld:
 ```bash
 nix develop --command python copy_service.py \
-  7ce06886-72e1-460a-ae1c-714ec76c76a2 \
+  xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx \
   2026-07-05
 ```
 
@@ -82,6 +176,10 @@ nix develop --command python copy_service.py \
 |---------|-------------|
 | `get_token.py` | Opent browser voor inloggen, slaat token op |
 | `scrape_services.py` | Toont upcoming services |
+| `list_members.py` | Toont alle leden met user-ID |
+| `list_teams.py` | Toont alle vaste teams met rollen en IDs |
+| `assign_service.py` | Wijst personen toe aan rollen via een JSON-bestand |
+| `assignments.example.json` | Voorbeeldinvoer voor `assign_service.py` |
 | `copy_service.py` | Kopieert een dienst naar een nieuwe datum |
 | `flake.nix` | Nix development omgeving (Python + Playwright) |
 | `config.py` | Account ID (organization) *(niet in git)* |

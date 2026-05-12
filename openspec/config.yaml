@@ -1,0 +1,115 @@
+schema: spec-driven
+
+context: |
+  # WorshipTools Planning Scripts
+
+  Python CLI toolset voor de EGH kerkorganisatie om diensten in WorshipTools Planning
+  te bekijken en te kopiëren, zonder de browser te hoeven gebruiken.
+
+  ## Tech stack
+  - Python 3.13 (via Nix dev shell)
+  - Playwright (browser-based auth)
+  - pycryptodome (cryptografie indien nodig)
+  - Nix flake voor reproduceerbare dev omgeving
+
+  ## Uitvoeren
+  Alle scripts worden uitgevoerd via de Nix dev shell:
+      nix develop --command python <script>.py
+
+  ## Authenticatie
+  Tweelaags auth flow:
+  1. weAuthToken (JWT cookie) via browser login → opgeslagen in token.txt
+  2. token.txt → GET /firebase/token → verifyCustomToken → Firebase ID token
+  Token is ~1 uur geldig.
+
+  ## Verifieerde API endpoints
+
+  Base URL REST: https://api.worship.tools/v1
+  Auth header:   Authorization: Bearer <weAuthToken uit token.txt>
+
+  ### Werkende endpoints (empirisch getest)
+  GET /v1/account
+    → [ { id, name, status, ... } ]  — alle organisaties van de ingelogde gebruiker
+
+  GET /v1/account/{accountId}
+    → { id, name, status, userPermission, access: { access, orgRole } }
+
+  GET /v1/account/{accountId}/service
+    → { response: { docs: [ { id, name, type, times, songs, roleStatus } ] } }
+    — upcoming services (Solr-gebaseerd)
+
+  GET /v1/account/{accountId}/meta/service-types
+    → [ { id, name } ]
+
+  GET /v1/account/{accountId}/people
+    → [ { id, firstName, lastName, avatar, blockoutDates, emailVerified } ]
+    — alle leden van de organisatie
+
+  GET /v1/account/{accountId}/meta/roles
+    → [ { id, name, archived, roles: [ { id, name, archived? } ] } ]
+    — vaste Teams met hun rollen; filter op archived:false voor actieve teams
+
+  GET /v1/config/firebase  → { apiKey, projectId, ... }
+  GET /v1/firebase/token   → { token: <custom_token> }
+
+  ### Bekende niet-werkende paden (niet opnieuw proberen)
+  405: /member /members /user /users /person /persons /team /teams /group /groups /role /roles /contacts
+  404: /meta/groups /meta/teams
+  401: /meta/members /meta/users /meta/people
+
+  ### Firestore (alleen schrijven)
+  Collection: accounts/{accountId}/cuelists/{serviceId}
+  Project:    worship-extreme-datastore
+  Auth:       Firebase ID token (via /firebase/token → verifyCustomToken)
+  Operaties:  GET (lezen), PATCH (aanmaken/overschrijven) — nooit DELETE
+
+  ### EGH team IDs (actief)
+  Leiding & Woord : 06f20379-917e-4841-ba44-9e5506eaf64f
+  Ministry        : 064df5ff-069a-47f2-a845-41c30fc09a4c
+  Tech Team       : 6f9a0a14-8abb-4ada-ae8a-e439ea569675
+  Worship Team    : 78daa8be-dfb1-4ee0-98fe-d0f4f6943e48
+
+  Uitgebreide referentie met response shapes: openspec/specs/api-reference/spec.md
+
+  ## Organisatie
+  - EGH account ID: 1de6ec12-1992-4229-9f0b-198be4e62d22
+  - Staat in config.py (niet in git)
+
+  ## Template strings (letterlijk bewaren)
+  - Service naam: "Team <nr> - <Spreker>"
+  - Notes:        "Team <nr>\n<bijzonderheden hier>"
+
+  ## Bestanden
+  - get_token.py       — browser login, slaat weAuthToken op in token.txt
+  - scrape_services.py — toont upcoming services via REST API
+  - list_members.py    — toont alle leden (GET /people)
+  - list_teams.py      — toont alle teams en rollen (GET /meta/roles)
+  - copy_service.py    — kopieert dienst naar nieuwe datum via Firestore
+  - config.py          — ACCOUNT ID (niet in git, zie config.example.py)
+  - token.txt          — auth token (niet in git, tijdelijk)
+  - flake.nix          — Nix dev omgeving
+
+rules:
+  proposal:
+    - Beschrijf altijd het doel vanuit het perspectief van de gebruiker (vrijwilliger/admin EGH)
+    - Vermeld altijd of een wijziging de auth flow, REST API of Firestore raakt
+    - Benoem expliciet welke bestaande scripts worden gewijzigd of toegevoegd
+
+  design:
+    - Documenteer API endpoints volledig (method, path, auth header, response shape)
+    - Geef aan hoe het token wordt doorgegeven (token.txt of CLI argument)
+    - Beschrijf de Firestore document structuur als deze wordt gewijzigd
+
+  tasks:
+    - Elke taak raakt maximaal één script of één duidelijk afgegrensd onderdeel
+    - Begin altijd met een taak voor het testen van de happy path
+    - Voeg een taak toe voor foutafhandeling als de token verlopen is
+
+  guardrails:
+    - Commit NOOIT config.py of token.txt — deze staan in .gitignore
+    - Gebruik altijd "nix develop --command python" in voorbeeldcommando's in documentatie
+    - Sla geen credentials op anders dan in token.txt (tijdelijk) of config.py
+    - Voeg geen dependencies toe aan flake.nix zonder dit expliciet te benoemen in het voorstel
+    - Template strings ("Team <nr> - <Spreker>" etc.) nooit aanpassen zonder expliciete gebruikersopdracht
+    - Schrijf geen code die Firestore documenten verwijdert — alleen lezen en aanmaken
+    - De Chromium executable path in get_token.py is systeem-specifiek — niet hard-coden in nieuwe code

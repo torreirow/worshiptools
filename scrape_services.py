@@ -10,6 +10,7 @@ Leest token automatisch uit token.txt (aangemaakt door get_token.py).
 
 import json
 import urllib.request
+import urllib.error
 from datetime import datetime
 
 from config import ACCOUNT
@@ -34,8 +35,14 @@ def wt_get(path, token):
         BASE + path,
         headers={'Authorization': f'Bearer {token}', 'Accept': 'application/json'}
     )
-    with urllib.request.urlopen(req, timeout=10) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            print("Token verlopen. Voer eerst 'python get_token.py' uit.")
+            raise SystemExit(1)
+        raise
 
 
 def fmt_date(time_str):

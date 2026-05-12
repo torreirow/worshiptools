@@ -1,0 +1,57 @@
+[
+  {
+    "service_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": ["Voornaam Achternaam"]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": ["Voornaam Achternaam"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": ["Voornaam Achternaam"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": ["Voornaam Achternaam", "Voornaam Achternaam"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": ["Voornaam Achternaam"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": ["Voornaam Achternaam"]
+      }
+    ]
+  },
+  {
+    "service_id": "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": ["Voornaam Achternaam"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": ["Voornaam Achternaam"]
+      },
+      {
+        "team": "Ministry",
+        "role": "Ministry",
+        "persons": ["Voornaam Achternaam", "Voornaam Achternaam"]
+      }
+    ]
+  }
+]
