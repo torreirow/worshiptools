@@ -39,6 +39,8 @@ printf '\e[1;36m║\e[0m    \e[0;32mpython get_token.py\e[0m             Token v
 printf '\e[1;36m║\e[0m                                                          \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m  \e[1;37mOverzicht\e[0m                                               \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m    \e[0;32mpython list_members.py\e[0m          Leden tonen           \e[1;36m║\e[0m\n'
+printf '\e[1;36m║\e[0m    \e[0;32mpython list_members.py\e[0m \e[0;33m--roles\e[0m  Rollen per lid        \e[1;36m║\e[0m\n'
+printf '\e[1;36m║\e[0m    \e[0;32mpython list_roles.py\e[0m            Rollen met leden      \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m    \e[0;32mpython list_teams.py\e[0m            Teams & rollen        \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m    \e[0;32mpython scrape_services.py\e[0m       Aankomende diensten   \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m                                                          \e[1;36m║\e[0m\n'

@@ -61,21 +61,64 @@ Voorbeeld output:
 
 ```bash
 nix develop --command python list_members.py
+nix develop --command python list_members.py --roles
 ```
 
-Toont alle leden van de EGH organisatie met naam en user-ID, gesorteerd op achternaam.
+Toont alle leden gesorteerd op achternaam. Met `--roles` worden ook de toegewezen teams en rollen per lid getoond (rechtstreeks uit de gebruikersdatabase).
 
-Voorbeeld output:
+Voorbeeld output zonder vlag:
 ```
-=== EGH Leden (45) ===
+=== EGH Leden (47) ===
 
-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  Voornaam Achternaam
+Voornaam Achternaam
+Voornaam Achternaam
+...
+```
+
+Voorbeeld output met `--roles`:
+```
+=== EGH Leden (47) ===
+
+Voornaam Achternaam
+  Tech Team / Audio
+  Worship Team / Piano
+
+Voornaam Achternaam
+  Leiding & Woord / Spreker
 ...
 ```
 
 ---
 
-### Stap 4 — Teams bekijken
+### Stap 4 — Rollen bekijken
+
+```bash
+nix develop --command python list_roles.py
+```
+
+Toont alle actieve teams met hun rollen en per rol de toegewezen leden, gesorteerd op naam.
+
+Voorbeeld output:
+```
+=== EGH Teams & Rollen ===
+
+Worship Team
+  Worship Leader
+    Voornaam Achternaam
+    Voornaam Achternaam
+  Zang
+    Voornaam Achternaam
+    ...
+
+Tech Team
+  Audio
+    Voornaam Achternaam
+  ...
+```
+
+---
+
+### Stap 5 — Teams bekijken
 
 ```bash
 nix develop --command python list_teams.py
@@ -96,7 +139,7 @@ Worship Team
 
 ---
 
-### Stap 5 — Personen toewijzen aan een dienst
+### Stap 6 — Personen toewijzen aan een dienst
 
 ```bash
 nix develop --command python assign_service.py <assignments.json>
@@ -151,7 +194,7 @@ Done: 3 assigned, 0 errors
 
 ---
 
-### Stap 6 — Afwezigheid bekijken
+### Stap 7 — Afwezigheid bekijken
 
 ```bash
 nix develop --command python list_unavailability.py --profiles
@@ -180,7 +223,7 @@ zo 26 jul 2026 — Zondagmorgen Team 2
 
 ---
 
-### Stap 7 — Afwezigheid instellen
+### Stap 8 — Afwezigheid instellen
 
 ```bash
 nix develop --command python set_unavailability.py absences.json
@@ -206,7 +249,7 @@ Persoonsnamen moeten overeenkomen met de output van `list_members.py` (case-inse
 
 ---
 
-### Stap 8 — Dienst kopiëren
+### Stap 9 — Dienst kopiëren
 
 ```bash
 nix develop --command python copy_service.py <source_id> <YYYY-MM-DD>
@@ -231,7 +274,8 @@ nix develop --command python copy_service.py \
 |---------|-------------|
 | `get_token.py` | Opent browser voor inloggen, slaat token op |
 | `scrape_services.py` | Toont upcoming services |
-| `list_members.py` | Toont alle leden met user-ID |
+| `list_members.py` | Toont alle leden; `--roles` toont team/roltoewijzingen per lid |
+| `list_roles.py` | Toont alle teams/rollen met de toegewezen leden per rol |
 | `list_teams.py` | Toont alle vaste teams met rollen en IDs |
 | `list_unavailability.py` | Toont afwezigheid per persoon of per dienst |
 | `set_unavailability.py` | Schrijft blockout-datums weg via JSON-bestand |
