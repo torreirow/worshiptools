@@ -46,7 +46,8 @@ async def main():
         with open(TOKEN_FILE, 'w') as f:
             f.write(token)
 
-        print(f"Token opgeslagen in {TOKEN_FILE}")
+        await context.storage_state(path='auth_state.json')
+        print(f"Token opgeslagen in {TOKEN_FILE} (browser state in auth_state.json)")
 
         # Toon de organizations zodat je kunt checken welke je wilt
         import urllib.request, json

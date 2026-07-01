@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## NEXT VERSION
 
 ### Added
+- **Token daemon** (`keep_token.py` + `wt-keepalive`): houdt het WorshipTools token automatisch levend via een headless browser-refresh op de achtergrond.
+  - `wt-keepalive` start de daemon vanuit de nix-dev shell; stopt automatisch als de shell afsluit (ook bij tmux kill-pane)
+  - Probeert elke 60s het token te vernieuwen via opgeslagen browser state (`auth_state.json`)
+  - Stuurt een `notify-send` notificatie als de sessie verlopen is en handmatige actie nodig is
+  - Stuurt een `notify-send` notificatie als de daemon stopt (shell-PID verdwenen of via `wt-keepalive` trap)
+  - `get_token.py` slaat na login ook `auth_state.json` op voor de daemon
+
 - **Rollen per team met leden** (`list_roles.py`): toont alle actieve teams met hun rollen en per rol de toegewezen leden gesorteerd op naam.
 
 - **Rolweergave in ledenlijst** (`list_members.py --roles`): toont per lid de permanente team/rol-toewijzingen rechtstreeks uit de gebruikersdatabase.

@@ -60,6 +60,7 @@ printf '\e[1;36m║\e[0m      → Afwezigheid per komende dienst                
 printf '\e[1;36m║\e[0m    \e[0;32mpython set_unavailability.py\e[0m \e[0;33m<json> [--replace]\e[0m       \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m      → Blockout-datums instellen                         \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m                                                          \e[1;36m║\e[0m\n'
+printf '\e[1;36m║\e[0m  \e[0;32mwt-keepalive\e[0m                      Token daemon starten  \e[1;36m║\e[0m\n'
 printf '\e[1;36m║\e[0m  \e[0;32mwt-help\e[0m                           Dit scherm tonen      \e[1;36m║\e[0m\n'
 printf '\e[1;36m╚══════════════════════════════════════════════════════════╝\e[0m\n'
 printf '\n'
@@ -81,15 +82,45 @@ WT_HELP_SCRIPT
 [[ -f "$HOME/.zshrc" ]] && source "$HOME/.zshrc"
 unset ZDOTDIR
 PROMPT="%F{208}(nix-dev)%f $PROMPT"
+wt-keepalive() {
+  if [[ -n "$WT_TOKEN_PID" ]] && kill -0 "$WT_TOKEN_PID" 2>/dev/null; then
+    echo "Token daemon draait al (PID $WT_TOKEN_PID)"
+    return
+  fi
+  python keep_token.py &
+  export WT_TOKEN_PID=$!
+  _wt_stop_daemon() {
+    kill "$WT_TOKEN_PID" 2>/dev/null
+    notify-send -u normal "WorshipTools" "Token daemon gestopt"
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook zshexit _wt_stop_daemon
+  trap '_wt_stop_daemon' HUP TERM INT
+  echo "Token daemon gestart (PID $WT_TOKEN_PID)"
+}
 WT_ZSHRC
               export ZDOTDIR="$_WT_DIR"
               ;;
             */bash)
-              export PS1="\[\e[38;5;208m\](nix-dev)\[\e[0m\] ''${PS1:-\\$ }"
+              cat > "$_WT_DIR/.bashrc" << 'WT_BASHRC'
+[[ -f "$HOME/.bashrc" ]] && source "$HOME/.bashrc"
+PS1="\[\e[38;5;208m\](nix-dev)\[\e[0m\] ''${PS1:-\\$ }"
+wt-keepalive() {
+  if [[ -n "$WT_TOKEN_PID" ]] && kill -0 "$WT_TOKEN_PID" 2>/dev/null; then
+    echo "Token daemon draait al (PID $WT_TOKEN_PID)"
+    return
+  fi
+  python keep_token.py &
+  export WT_TOKEN_PID=$!
+  trap 'kill "$WT_TOKEN_PID" 2>/dev/null; notify-send -u normal "WorshipTools" "Token daemon gestopt"; echo "Token daemon gestopt."' EXIT HUP TERM INT
+  echo "Token daemon gestart (PID $WT_TOKEN_PID)"
+}
+WT_BASHRC
+              _WT_EXEC_ARGS=(--rcfile "$_WT_DIR/.bashrc")
               ;;
           esac
 
-          exec "$_LOGIN_SHELL"
+          exec "$_LOGIN_SHELL" "''${_WT_EXEC_ARGS[@]}"
         fi
       '';
     };
