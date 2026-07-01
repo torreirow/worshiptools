@@ -154,8 +154,39 @@ GET /service/{id}/assignments
 | Method | Path | Beschrijving |
 |--------|------|-------------|
 | GET | `/v1/account/{accountId}/people` | Alle leden van de organisatie |
+| GET | `/v1/org/{orgId}/account/{accountId}/user/{userId}` | Gebruikersprofiel met permanente rolkoppelingen |
+| PUT | `/v1/org/{orgId}/account/{accountId}/user/{userId}/meta/blockout-dates` | Blockout-datums zetten voor een lid (admin) |
+| PUT | `/v1/user/meta/blockout-dates` | Eigen blockout-datums zetten (als ingelogde user) |
 
-**Response:**
+**EGH org ID:** `e9375fef-cfd4-491b-b83f-4854a3bccc33`
+
+**GET /v1/org/{orgId}/account/{accountId}/user/{userId} — response:**
+```json
+{
+  "level": 3,
+  "access": "Editor",
+  "orgRole": "member",
+  "apps": { "presenter": true, "musicstand": true, "planning": true, "community": false },
+  "roles": [
+    "role-uuid-1",
+    "role-uuid-2"
+  ],
+  "serviceTypes": [],
+  "data": {
+    "id": "uuid",
+    "email": "naam@example.com",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "avatar": null,
+    "emailVerified": true
+  }
+}
+```
+
+`roles` bevat de permanente rolkoppelingen (vaste teamtoewijzingen), dezelfde data als het "Roles" tabblad in de webapp.
+Cross-reference met `GET /meta/roles` om role UUIDs naar teamnaam/rolnaam te vertalen.
+
+**GET /v1/account/{accountId}/people — response:**
 ```json
 [
   {
@@ -176,6 +207,18 @@ GET /service/{id}/assignments
 ```
 
 Gesorteerd: de API geeft geen garantie op volgorde — sorteer zelf op achternaam.
+
+**PUT blockout-datums (admin) — body:**
+```json
+[
+  { "start": "2026-07-01", "end": "2026-07-14", "reason": "Vakantie" },
+  { "start": "2026-07-19", "end": "2026-07-19", "reason": "" }
+]
+```
+
+- Body is de **volledige** array — bestaande datums meesturen anders worden ze overschreven
+- `userId` in het pad is hetzelfde UUID als het `id` veld in de `/people` response
+- Response: 204 No Content
 
 ---
 

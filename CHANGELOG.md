@@ -6,6 +6,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## NEXT VERSION
 
 ### Added
+- **Rollen per team met leden** (`list_roles.py`): toont alle actieve teams met hun rollen en per rol de toegewezen leden gesorteerd op naam.
+
+- **Rolweergave in ledenlijst** (`list_members.py --roles`): toont per lid de permanente team/rol-toewijzingen rechtstreeks uit de gebruikersdatabase.
+  - Output: naam op één regel, rollen ingeslagen eronder als `Team / Rol`
+  - Leden zonder roltoewijzingen tonen alleen hun naam
+  - Basisuitvoer zonder `--roles` toont namen zonder UUIDs
+
+- **Afwezigheid bekijken** (`list_unavailability.py`): toont wie niet beschikbaar is, per profiel of per komende dienst.
+  - `--profiles`: alle leden met toekomstige blockout-periodes, gesorteerd op achternaam
+  - `--services`: per komende dienst (standaard 10, `--all` voor alles) wie er niet beschikbaar is; toont `<none>` als niemand afwezig is
+
+- **Afwezigheid instellen** (`set_unavailability.py`): schrijft blockout-datums weg voor één of meerdere personen via een JSON-bestand.
+  - Standaard merge: bestaande datums blijven staan, nieuwe worden toegevoegd (deduplicatie op start+end)
+  - `--replace`: vervangt alle bestaande blockouts voor die persoon volledig
+  - Personen worden opgezocht op naam (case-insensitief); toont beschikbare namen bij geen match
+  - Verwerkt alle personen in het bestand ook bij fouten; toont samenvatting aan het einde
+
+- **ORG-constante in config**: `ORG` toegevoegd aan `config.py` en `config.example.py` voor het admin blockout-endpoint
+
+### Added
 - **CSV roster to JSON** (`create_roster_json.py`): converts an EGH roster CSV to an assignments JSON file ready for `assign_service.py`.
   - Looks up service IDs by date via the WorshipTools API
   - Builds service name (`Team <nr> - <Spreker>`), notes, and role assignments per row

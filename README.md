@@ -151,7 +151,62 @@ Done: 3 assigned, 0 errors
 
 ---
 
-### Stap 6 — Dienst kopiëren
+### Stap 6 — Afwezigheid bekijken
+
+```bash
+nix develop --command python list_unavailability.py --profiles
+nix develop --command python list_unavailability.py --services
+nix develop --command python list_unavailability.py --services --all
+```
+
+Toont wie niet beschikbaar is, op twee manieren:
+
+- `--profiles` — alle leden met toekomstige blockout-datums, gesorteerd op achternaam
+- `--services` — per komende dienst wie er niet beschikbaar is (standaard 10 diensten, `--all` voor alles); toont `<none>` als niemand afwezig is
+
+Voorbeeld output `--services`:
+```
+=== Afwezigheid per dienst (10 diensten) ===
+
+zo 12 jul 2026 — Zondagmorgen Team 3
+  Wouter van der Toorren  (12 jul 2026)
+
+zo 19 jul 2026 — Zondagmorgen Team 1
+  Boaz van der Toorren    (19 jul 2026)
+
+zo 26 jul 2026 — Zondagmorgen Team 2
+  <none>
+```
+
+---
+
+### Stap 7 — Afwezigheid instellen
+
+```bash
+nix develop --command python set_unavailability.py absences.json
+nix develop --command python set_unavailability.py absences.json --replace
+```
+
+Schrijft blockout-datums weg voor één of meerdere personen op basis van een JSON-bestand. Standaard worden bestaande datums bewaard en nieuwe toegevoegd (merge). Met `--replace` worden alle bestaande datums van die persoon overschreven.
+
+JSON-formaat:
+```json
+[
+  {
+    "person": "Boaz van der Toorren",
+    "dates": [
+      { "start": "2026-07-12", "end": "2026-07-12", "reason": "" },
+      { "start": "2026-08-01", "end": "2026-08-14", "reason": "Vakantie" }
+    ]
+  }
+]
+```
+
+Persoonsnamen moeten overeenkomen met de output van `list_members.py` (case-insensitief). Bij een onbekende naam worden de overige personen wel verwerkt.
+
+---
+
+### Stap 8 — Dienst kopiëren
 
 ```bash
 nix develop --command python copy_service.py <source_id> <YYYY-MM-DD>
@@ -178,11 +233,13 @@ nix develop --command python copy_service.py \
 | `scrape_services.py` | Toont upcoming services |
 | `list_members.py` | Toont alle leden met user-ID |
 | `list_teams.py` | Toont alle vaste teams met rollen en IDs |
+| `list_unavailability.py` | Toont afwezigheid per persoon of per dienst |
+| `set_unavailability.py` | Schrijft blockout-datums weg via JSON-bestand |
 | `assign_service.py` | Wijst personen toe aan rollen via een JSON-bestand |
 | `assignments.example.json` | Voorbeeldinvoer voor `assign_service.py` |
 | `copy_service.py` | Kopieert een dienst naar een nieuwe datum |
 | `flake.nix` | Nix development omgeving (Python + Playwright) |
-| `config.py` | Account ID (organization) *(niet in git)* |
+| `config.py` | Account ID en org ID *(niet in git)* |
 | `config.example.py` | Voorbeeld configuratie |
 | `token.txt` | Opgeslagen auth token *(niet in git)* |
 
