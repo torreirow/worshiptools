@@ -23,7 +23,8 @@ TOKEN_FILE = 'token.txt'
 AUTH_STATE_FILE = 'auth_state.json'
 PLANNING_URL = 'https://planning.worshiptools.com/app/'
 POLL_INTERVAL = 60       # seconden tussen checks
-REFRESH_THRESHOLD = 600  # refresh als minder dan 10 min resterend
+RETRY_INTERVAL = 20      # seconden tussen retries als refresh nodig maar mislukt
+REFRESH_THRESHOLD = 900  # refresh als minder dan 15 min resterend
 
 
 def token_seconds_remaining():
@@ -134,14 +135,16 @@ def main():
                     f.write(new_token)
                 print("[keep_token] token vernieuwd.", flush=True)
                 notified = False
+                time.sleep(POLL_INTERVAL)
             else:
                 if not notified:
                     mins_left = max(0, int(remaining // 60))
                     notify(f"Token verloopt over ~{mins_left} min\nRun: python get_token.py")
                     print("[keep_token] silent refresh mislukt — notificatie gestuurd.", flush=True)
                     notified = True
-
-        time.sleep(POLL_INTERVAL)
+                time.sleep(RETRY_INTERVAL)
+        else:
+            time.sleep(POLL_INTERVAL)
 
 
 if __name__ == '__main__':

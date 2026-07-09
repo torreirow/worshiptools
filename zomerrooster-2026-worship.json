@@ -1,0 +1,218 @@
+[
+  {
+    "date": "2026-08-02",
+    "service_id": "cac3e4eb-e015-4213-a45e-0f1d24077882",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": ["Florianne Reitsma"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": ["Wouter van der Toorren"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": ["Anne-Laura Simon"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Drums/Cajon",
+        "persons": ["Anne-Laura Simon"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": ["Khanh Ly"]
+      },
+      {
+        "team": "Media",
+        "role": "Media",
+        "persons": ["László Schouten"]
+      },
+      {
+        "team": "Media",
+        "role": "Regie video",
+        "persons": ["Jair Poel"]
+      },
+      {
+        "team": "Media",
+        "role": "Camera Operator",
+        "persons": ["Jeff Van Ark"]
+      }
+    ]
+  },
+  {
+    "date": "2026-08-09",
+    "service_id": "1c765c34-2d0f-4429-b165-80b4ff6a5b37",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": ["Mark Dollekamp"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": ["Wouter van der Toorren"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": ["Yoshi Van Dijk", "Elianne Elbertsen"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": ["Yoshi Van Dijk"]
+      },
+      {
+        "team": "Media",
+        "role": "Media",
+        "persons": ["Boaz van der Toorren"]
+      },
+      {
+        "team": "Media",
+        "role": "Regie video",
+        "persons": ["Robert in 't Veld"]
+      },
+      {
+        "team": "Media",
+        "role": "Camera Operator",
+        "persons": ["Joshua EGH"]
+      }
+    ]
+  },
+  {
+    "date": "2026-08-16",
+    "service_id": "a56e7f13-b57c-49b7-a796-71de794ac3dd",
+    "_todo": "Audio (Samuel?) nog onzeker; Piano Wouter alleen als geen geluidsdienst",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": ["Henk Kelder"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": ["Edith Van Dijk"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": ["Khanh Ly"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": ["Wouter van der Toorren"]
+      },
+      {
+        "team": "Media",
+        "role": "Media",
+        "persons": ["Lucas Poel"]
+      },
+      {
+        "team": "Media",
+        "role": "Regie video",
+        "persons": ["Jeff Van Ark"]
+      },
+      {
+        "team": "Media",
+        "role": "Camera Operator",
+        "persons": ["Coen Slijkhuis"]
+      }
+    ]
+  },
+  {
+    "date": "2026-08-23",
+    "service_id": "c31348af-655e-4c07-9192-2fb54b57feaa",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": ["Wieteke Meijer"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": ["Bertwin Wijnholds"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": ["Edith Van Dijk", "Jiska Kroese"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Akoestische gitaar",
+        "persons": ["Edith Van Dijk"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": ["Khanh Ly"]
+      },
+      {
+        "team": "Media",
+        "role": "Media",
+        "persons": ["Lucas Poel"]
+      },
+      {
+        "team": "Media",
+        "role": "Regie video",
+        "persons": ["Robert in 't Veld"]
+      },
+      {
+        "team": "Media",
+        "role": "Camera Operator",
+        "persons": ["Joshua EGH"]
+      }
+    ]
+  },
+  {
+    "date": "2026-08-30",
+    "service_id": "46b9bff9-751c-4069-861a-6994750d86bd",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": ["Edith Van Dijk"]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": ["Bertwin Wijnholds"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": ["Danila Veldman", "Elianne Elbertsen"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": ["Yoshi Van Dijk"]
+      },
+      {
+        "team": "Media",
+        "role": "Media",
+        "persons": ["László Schouten"]
+      },
+      {
+        "team": "Media",
+        "role": "Regie video",
+        "persons": ["Jair Poel"]
+      },
+      {
+        "team": "Media",
+        "role": "Camera Operator",
+        "persons": ["Jeff Van Ark"]
+      }
+    ]
+  }
+]
