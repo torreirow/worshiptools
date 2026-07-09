@@ -282,6 +282,7 @@ nix develop --command python copy_service.py \
 | `assign_service.py` | Wijst personen toe aan rollen via een JSON-bestand |
 | `assignments.example.json` | Voorbeeldinvoer voor `assign_service.py` |
 | `copy_service.py` | Kopieert een dienst naar een nieuwe datum |
+| `create_service.py` | Maakt lege diensten aan voor opgegeven datums |
 | `flake.nix` | Nix development omgeving (Python + Playwright) |
 | `config.py` | Account ID en org ID *(niet in git)* |
 | `config.example.py` | Voorbeeld configuratie |
