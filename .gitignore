@@ -1,5 +1,7 @@
 token.txt
 auth_state.json
 config.py
+order_template.json
 __pycache__/
 *.pyc
+.~lock.*#

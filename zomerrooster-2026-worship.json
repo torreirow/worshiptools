@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-07-19",
+    "service_id": "e62471cd-73e2-49b5-b6c2-17920710855c",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": ["Khanh Ly"]
+      }
+    ]
+  },
+  {
     "date": "2026-08-02",
     "service_id": "cac3e4eb-e015-4213-a45e-0f1d24077882",
     "assignments": [
@@ -25,8 +36,13 @@
       },
       {
         "team": "Worship Team",
-        "role": "Viool",
-        "persons": ["Khanh Ly"]
+        "role": "Zang",
+        "persons": ["Yoshi Van Dijk"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Gitaar",
+        "persons": ["Yoshi Van Dijk"]
       },
       {
         "team": "Tech Team",
@@ -103,11 +119,6 @@
       },
       {
         "team": "Worship Team",
-        "role": "Viool",
-        "persons": ["Khanh Ly"]
-      },
-      {
-        "team": "Worship Team",
         "role": "Piano",
         "persons": ["Wouter van der Toorren"]
       },
@@ -153,11 +164,6 @@
         "persons": ["Edith Van Dijk"]
       },
       {
-        "team": "Worship Team",
-        "role": "Viool",
-        "persons": ["Khanh Ly"]
-      },
-      {
         "team": "Tech Team",
         "role": "Media",
         "persons": ["Lucas Poel"]
@@ -182,6 +188,11 @@
         "team": "Worship Team",
         "role": "Worship Leader",
         "persons": ["Edith Van Dijk"]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": ["Khanh Ly"]
       },
       {
         "team": "Tech Team",

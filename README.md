@@ -268,11 +268,92 @@ nix develop --command python copy_service.py \
   2026-07-05
 ```
 
+---
+
+### Stap 10 — Orde toepassen op meerdere diensten
+
+```bash
+nix develop --command python apply_example_order.py [--dry-run]
+nix develop --command python apply_example_order.py <id> [<id2> ...] [--dry-run]
+nix develop --command python apply_example_order.py --from-roster [--date-from YYYY-MM-DD] [--dry-run]
+```
+
+Schrijft de orde uit `order_template.json` naar één of meer bestaande diensten. Naam, datum, notities en bezetting van de doeldiensten blijven ongewijzigd — alleen de cues/items worden vervangen.
+
+**Workflow:**
+
+1. Pas de orde handmatig aan in WorshipTools voor één referentiedienst
+2. Sla de huidige orde op als template met onderstaand commando:
+
+```bash
+nix develop --command python - <<'EOF'
+import json, urllib.request
+from config import ACCOUNT
+
+def wt(path, t):
+    r = urllib.request.Request(f'https://api.worship.tools/v1{path}',
+        headers={'Authorization': f'Bearer {t}', 'Accept': 'application/json'})
+    with urllib.request.urlopen(r, timeout=10) as resp:
+        return json.loads(resp.read())
+
+def post(url, body):
+    r = urllib.request.Request(url, data=json.dumps(body).encode(),
+        headers={'Content-Type': 'application/json'}, method='POST')
+    with urllib.request.urlopen(r, timeout=10) as resp:
+        return json.loads(resp.read())
+
+t = open('token.txt').read().strip()
+cfg = wt('/config/firebase', t)
+fb  = post(f'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key={cfg["apiKey"]}',
+           {'token': wt('/firebase/token', t)['token'], 'returnSecureToken': True})['idToken']
+FS  = f'https://firestore.googleapis.com/v1/projects/{cfg["projectId"]}/databases/(default)/documents'
+doc = json.loads(urllib.request.urlopen(urllib.request.Request(
+    f'{FS}/accounts/{ACCOUNT}/cuelists/<SERVICE_ID>',
+    headers={'Authorization': f'Bearer {fb}', 'Accept': 'application/json'})).read())
+json.dump(doc['fields']['data'], open('order_template.json','w'), indent=2, ensure_ascii=False)
+cues = doc['fields']['data']['mapValue']['fields']['cues']['arrayValue'].get('values',[])
+print(f'Opgeslagen: {len(cues)} cues')
+EOF
+```
+
+3. Controleer de orde en pas zo nodig de doeldiensten aan bovenin `apply_example_order.py`
+4. Draai (optioneel eerst `--dry-run`):
+
+```bash
+nix develop --command python apply_example_order.py
+```
+
+`order_template.json` staat niet in git — regenereer het als het ontbreekt via stap 2.
+
+---
+
+### Dienst-structuur inspecteren
+
+```bash
+nix develop --command python inspect_service.py <service_id>
+```
+
+Toont de volledige ruwe Firestore-structuur van een dienst (velden, cue-types, song-meta). Handig om de structuur te begrijpen voordat je scripts aanpast.
+
+---
+
+### Rooster aanmaken vanuit CSV
+
+```bash
+nix develop --command python create_roster_json.py <roster.csv>
+nix develop --command python create_roster_json.py <roster.csv> --dry-run
+```
+
+Converteert een EGH-rooster CSV naar een JSON-bestand (`<roster.json>`) dat `assign_service.py` kan verwerken. Zoekt service-IDs op via de API op basis van datum.
+
+---
+
 ## Bestandsoverzicht
 
 | Bestand | Omschrijving |
 |---------|-------------|
 | `get_token.py` | Opent browser voor inloggen, slaat token op |
+| `keep_token.py` | Achtergrond-daemon die het token levend houdt |
 | `scrape_services.py` | Toont upcoming services |
 | `list_members.py` | Toont alle leden; `--roles` toont team/roltoewijzingen per lid |
 | `list_roles.py` | Toont alle teams/rollen met de toegewezen leden per rol |
@@ -281,12 +362,20 @@ nix develop --command python copy_service.py \
 | `set_unavailability.py` | Schrijft blockout-datums weg via JSON-bestand |
 | `assign_service.py` | Wijst personen toe aan rollen via een JSON-bestand |
 | `assignments.example.json` | Voorbeeldinvoer voor `assign_service.py` |
-| `copy_service.py` | Kopieert een dienst naar een nieuwe datum |
+| `copy_service.py` | Kopieert een dienst (met items) naar een nieuwe datum |
 | `create_service.py` | Maakt lege diensten aan voor opgegeven datums |
+| `create_roster_json.py` | Converteert EGH-rooster CSV naar JSON voor `assign_service.py` |
+| `apply_example_order.py` | Schrijft orde uit `order_template.json` naar meerdere diensten |
+| `order_template.json` | Opgeslagen orde-template (Firestore `data`-veld) *(niet in git)* |
+| `inspect_service.py` | Toont ruwe Firestore-structuur van een dienst |
+| `patch_service_items.py` | Kopieert items van een brondienst naar bestaande diensten |
+| `make_rooster.py` | Genereert `zomerrooster-2026.xlsx` vanuit hardcoded roosterdata |
+| `zomerrooster-2026-worship.json` | Service-IDs en bezetting voor zomerrooster 2026 |
 | `flake.nix` | Nix development omgeving (Python + Playwright) |
 | `config.py` | Account ID en org ID *(niet in git)* |
 | `config.example.py` | Voorbeeld configuratie |
 | `token.txt` | Opgeslagen auth token *(niet in git)* |
+| `auth_state.json` | Browser session state voor headless token-refresh *(niet in git)* |
 
 ## Technische achtergrond
 

@@ -26,7 +26,7 @@ async def main():
         page = await context.new_page()
 
         print("Browser geopend. Log in op WorshipTools...")
-        await page.goto('https://auth.worshiptools.com/login', wait_until='domcontentloaded')
+        await page.goto('https://planning.worshiptools.com/app', wait_until='domcontentloaded')
 
         # Wacht tot de weAuthToken cookie verschijnt (max 3 minuten)
         token = None
