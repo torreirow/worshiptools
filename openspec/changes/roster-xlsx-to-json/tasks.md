@@ -74,7 +74,7 @@
 - [x] 9.5 Verify the merge behaviour: confirm a single `Tech Team / Media` assignment holding both the `Scherm` person and `Media PC EGH`
 - [x] 9.6 Verify the conditional service account: a row with `JA` in the `Ministry team` column yields the Ministry assignment, a row with `-` does not
 - [x] 9.8 Verify the `Externe Spreker` fallback and the stripped-name canonicalisation against the live member list
-- [ ] 9.7 Feed a generated file to `assign_service.py` for a single date and confirm the assignments land as expected in WorshipTools
+- [x] 9.7 Feed a generated file to `assign_service.py` for a single date and confirm the assignments land as expected in WorshipTools
 
 ## 10. Documentation
 
