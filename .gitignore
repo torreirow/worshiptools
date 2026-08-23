@@ -5,3 +5,6 @@ order_template.json
 __pycache__/
 *.pyc
 .~lock.*#
+
+# gegenereerde roosteruitvoer
+Sprekersrooster EGH.json

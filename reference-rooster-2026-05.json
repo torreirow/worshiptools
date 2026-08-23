@@ -1,0 +1,530 @@
+[
+  {
+    "date": "2026-05-03",
+    "service_id": null,
+    "service_name": "Team 2 - Arjen Verboom",
+    "notes": "Team 2\nUp -\nJezus, bereid om te lijden omdat het Gods wil is\nMeivakantie",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": [
+          "Jan Peter Kelder"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Jan Peter Kelder",
+          "Henk Kelder"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Akoestische gitaar",
+        "persons": [
+          "Henk Kelder"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": [
+          "Henk Kelder",
+          "Natasja Kelder",
+          "Jiska Kroese"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": [
+          "Externe Spreker"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Bertwin Wijnholds"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "László Schouten",
+          "Media PC EGH"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in 't Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Team",
+        "persons": [
+          "Teams Worship"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-05-10",
+    "service_id": null,
+    "service_name": "Team 3 - Noah vd Vegt",
+    "notes": "Team 3\nIn-\nDraag elkanders lasten",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Akoestische gitaar",
+        "persons": [
+          "Mark Dollekamp",
+          "Wendy Lohuis",
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Drums/Cajon",
+        "persons": [
+          "Mark Dollekamp",
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Mark Dollekamp",
+          "J.T. De Haan",
+          "Joanne de Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": [
+          "Mark Dollekamp",
+          "Wendy Lohuis",
+          "Khanh Ly",
+          "Danila Veldman",
+          "Elianne Elbertsen",
+          "Joanne de Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Bas gitaar",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": [
+          "Wouter van der Toorren",
+          "Joanne de Haan",
+          "Noraly van der Toorren"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": [
+          "Khanh Ly"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": [
+          "Externe Spreker"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Michaël van Dijk"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Lucas Poel",
+          "Media PC EGH"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Jeff Van Ark"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Team",
+        "persons": [
+          "Teams Worship"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-05-17",
+    "service_id": null,
+    "service_name": "Team 1 - Simeon",
+    "notes": "Team 1\nOut-\nGods koninkrijk breekt door\nLocatie?",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": [
+          "Florianne Reitsma",
+          "Wieteke Meijer",
+          "Yoshi Van Dijk"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Florianne Reitsma",
+          "Anne-Laura Simon",
+          "Edith Van Dijk",
+          "Wieteke Meijer"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": [
+          "Florianne Reitsma",
+          "Anne-Laura Simon",
+          "Melenie van Dijk-Jobben ",
+          "Edith Van Dijk",
+          "Wieteke Meijer",
+          "Yoshi Van Dijk"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Drums/Cajon",
+        "persons": [
+          "Anne-Laura Simon",
+          "Yoshi Van Dijk"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Akoestische gitaar",
+        "persons": [
+          "Edith Van Dijk",
+          "Yoshi Van Dijk"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": [
+          "Externe Spreker"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Lars Van der Ven"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Boaz van der Toorren",
+          "Media PC EGH"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in 't Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Team",
+        "persons": [
+          "Teams Worship"
+        ]
+      },
+      {
+        "team": "Ministry",
+        "role": "Ministry",
+        "persons": [
+          "Ministry Team"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-05-24",
+    "service_id": null,
+    "service_name": "Team 2 - Bertwin",
+    "notes": "Team 2\nPinksteren\nvrij onderwerp/pinksteren\nProjectcollecte: Fam. van Stralen\nOpwekking",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": [
+          "Jan Peter Kelder"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Jan Peter Kelder",
+          "Henk Kelder"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Akoestische gitaar",
+        "persons": [
+          "Henk Kelder"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": [
+          "Henk Kelder",
+          "Natasja Kelder",
+          "Jiska Kroese"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": [
+          "Bertwin Wijnholds"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Lucien Hijmissen"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "László Schouten",
+          "Media PC EGH"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Coen Slijkhuis"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Jair Poel"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Team",
+        "persons": [
+          "Teams Worship"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-05-31",
+    "service_id": null,
+    "service_name": "Team 3 - Maaike van der Toorren",
+    "notes": "Team 3\nAvondmaalsdienst\nWat is dopen",
+    "assignments": [
+      {
+        "team": "Worship Team",
+        "role": "Akoestische gitaar",
+        "persons": [
+          "Mark Dollekamp",
+          "Wendy Lohuis",
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Drums/Cajon",
+        "persons": [
+          "Mark Dollekamp",
+          "J.T. De Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Mark Dollekamp",
+          "J.T. De Haan",
+          "Joanne de Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Zang",
+        "persons": [
+          "Mark Dollekamp",
+          "Wendy Lohuis",
+          "Khanh Ly",
+          "Danila Veldman",
+          "Elianne Elbertsen",
+          "Joanne de Haan"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Bas gitaar",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Piano",
+        "persons": [
+          "Wouter van der Toorren",
+          "Joanne de Haan",
+          "Noraly van der Toorren"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Viool",
+        "persons": [
+          "Khanh Ly"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Spreker",
+        "persons": [
+          "Maaike van der Toorren"
+        ]
+      },
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Maaike van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Wouter van der Toorren"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Jadon Hali",
+          "Media PC EGH"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Robert in 't Veld"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Joshua EGH"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Team",
+        "persons": [
+          "Teams Worship"
+        ]
+      }
+    ]
+  }
+]

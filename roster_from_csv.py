@@ -3,7 +3,7 @@
 Convert an EGH roster CSV to assignments JSON for assign_service.py.
 
 Usage:
-    python create_roster_json.py <roster.csv>
+    python roster_from_csv.py <roster.csv>
 
 Output:
     <roster.json>  (same filename, .json extension)
@@ -182,7 +182,7 @@ def main():
     dry_run = '--dry-run' in sys.argv
 
     if len(args) != 1:
-        print("Usage: python create_roster_json.py <roster.csv> [--dry-run]")
+        print("Usage: python roster_from_csv.py <roster.csv> [--dry-run]")
         sys.exit(1)
 
     csv_path = Path(args[0])

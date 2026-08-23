@@ -1,0 +1,195 @@
+{
+  "_comment": "Maps EGH roster shorthand (Sprekersrooster EGH.xlsx) to exact WorshipTools names, teams and roles. Consumed by roster_from_xlsx.py. Person keys must match WorshipTools 'firstName lastName' exactly; roster_from_xlsx.py validates them against GET /account/{id}/people on every run.",
+
+  "columns": {
+    "Muziek Leiding / Aanspreekpunt": {
+      "kind": "team"
+    },
+    "Muziek ondersteuning": {
+      "kind": "forbidden",
+      "_comment": "Procedure: this column is not used. A non-empty value produces a warning."
+    },
+    "Spreker": {
+      "kind": "persons",
+      "team": "Leiding & Woord",
+      "role": "Spreker",
+      "split": "&/",
+      "fallback": "Externe Spreker",
+      "_comment": "External speakers are legitimately not members. An unresolved value is assigned to the 'Externe Spreker' account instead of becoming NOT_FOUND; the actual name stays visible in service_name."
+    },
+    "LVD": {
+      "kind": "persons",
+      "team": "Leiding & Woord",
+      "role": "Leiding van dienst",
+      "split": "&/"
+    },
+    "Geluid": {
+      "kind": "persons",
+      "team": "Tech Team",
+      "role": "Audio",
+      "split": "/"
+    },
+    "Scherm": {
+      "kind": "persons",
+      "team": "Tech Team",
+      "role": "Media",
+      "split": "/"
+    },
+    "Video Regie": {
+      "kind": "positional",
+      "team": "Tech Team",
+      "split": "/",
+      "roles": ["Regie video", "Camera Operator"],
+      "_comment": "Position matters: first name is Regie video, second is Camera Operator. Changing this list changes the roles."
+    },
+    "Ministry team": {
+      "kind": "flag"
+    },
+
+    "Dienst": { "kind": "note", "order": 10 },
+    "Onderwerp ": { "kind": "note", "order": 20 },
+    "Projectcollecte voor:": { "kind": "note", "order": 30, "prefix": "Projectcollecte: " },
+    "Directe Bijzonderheden": { "kind": "note", "order": 90 },
+    "Indirecte bijzonderheden": { "kind": "note", "order": 91 }
+  },
+
+  "placeholders": [
+    "ntb",
+    "n.t.b.",
+    "ntb?",
+    "nog niet bekend",
+    "?",
+    "-",
+    "x",
+    "onbekend",
+    "geen spreker"
+  ],
+
+  "people": {
+    "Anne-Laura Simon": { "aliases": ["Anne-Laura", "Anne Laura"] },
+    "Aron van Stralen": { "aliases": ["Aron"] },
+    "Bertwin Wijnholds": { "aliases": ["Bertwin", "BErtwin", "Bertw"] },
+    "Boaz van der Toorren": { "aliases": ["Boaz"] },
+    "Chris Reitsma": { "aliases": ["Chris"] },
+    "Coen Slijkhuis": { "aliases": ["Coen"] },
+    "Cor van Stralen": { "aliases": ["Cor"] },
+    "Danila Veldman": { "aliases": ["Danila", "Danilla", "Danilla Veltman"] },
+    "Edith Van Dijk": { "aliases": ["Edith"] },
+    "Elianne Elbertsen": { "aliases": ["Elianne"] },
+    "Externe Spreker": {
+      "_comment": "Placeholder account used as the fallback for the Spreker column."
+    },
+    "Florianne Reitsma": { "aliases": ["Florianne", "Floor"] },
+
+    "Henk van Dijk": {
+      "aliases": ["Henk"],
+      "columns": ["LVD", "Spreker"],
+      "_comment": "Henk in LVD/Spreker is Henk van Dijk; Henk in the music column is Henk Kelder."
+    },
+    "Henk Kelder": {
+      "aliases": ["Henk"],
+      "columns": ["Muziek Leiding / Aanspreekpunt"]
+    },
+
+    "Huib Baarsen": { "aliases": ["Huib"] },
+    "J.T. De Haan": { "aliases": ["J.T.", "JT"] },
+    "Jadon Hali": { "aliases": ["Jadon"] },
+    "Jair Poel": {
+      "aliases": ["Jaïr", "Jaír", "Jair"],
+      "_comment": "The roster spells this with three different i-characters; all are listed so none of them silently fails."
+    },
+    "Jan Peter Kelder": { "aliases": ["Jan Peter", "Jan-Peter"] },
+    "Jeff Van Ark": { "aliases": ["Jeffrey", "Jeff"] },
+    "Jiska Kroese": { "aliases": ["Jiska"] },
+    "Joanne de Haan": { "aliases": ["Joanne"] },
+    "Joshua EGH": { "aliases": ["Joshua"] },
+    "Khanh Ly": { "aliases": ["Khanh", "Khan", "Khanh Li"] },
+    "Lars Van der Ven": {
+      "aliases": ["Lars"],
+      "_comment": "Capital V in 'Van der Ven' — verified against the member list."
+    },
+    "Lucas Poel": { "aliases": ["Lucas"] },
+    "Lucien Hijmissen": { "aliases": ["Lucien"] },
+    "László Schouten": { "aliases": ["Laszlo", "Lászlo", "Laszló"] },
+    "Maaike van der Toorren": { "aliases": ["Maaike"] },
+    "Mark Dollekamp": { "aliases": ["Mark", "Mark Dollelamp"] },
+    "Matthijs Meijer": { "aliases": ["Matthijs"] },
+    "Melenie van Dijk-Jobben ": {
+      "aliases": ["Melanie", "Melenie"],
+      "_comment": "Spelled Melenie, not Melanie, and the member name ends with a trailing space in WorshipTools. The key must keep that space or the exact match fails."
+    },
+    "Michaël van Dijk": { "aliases": ["Michaël", "Michael"] },
+    "Natasja Kelder": { "aliases": ["Natasha", "Natasja"] },
+    "Noraly van der Toorren": { "aliases": ["Noraly"] },
+    "Robert in 't Veld": {
+      "aliases": ["Robert"],
+      "_comment": "Apostrophe is ASCII ('), not U+2019 — verified against the member list. egh-rooster-2026-07.json in this repo uses the U+2019 variant and is wrong. Lookups normalise both, so the roster spelling does not matter."
+    },
+    "Rowin Mulder": { "aliases": ["Rowin"] },
+    "Samuël Viets": { "aliases": ["Samuël", "Samuel"] },
+    "Sinnika Poel": { "aliases": ["Sinnika"] },
+    "Stephan Hobrink": { "aliases": ["Stephan"] },
+    "Wendy Lohuis": { "aliases": ["Wendy"] },
+    "Wieteke Meijer": { "aliases": ["Wieteke"] },
+    "Wouter van der Toorren": { "aliases": ["Wouter"] },
+    "Yoshi Van Dijk": { "aliases": ["Yoshi"] },
+
+    "Media PC EGH": {},
+    "Teams Worship": {},
+    "Ministry Team": {}
+  },
+
+  "teams": {
+    "_comment": "Line-ups supplied by the roster owner on 2026-08-23. The roles per member are the permanent Worship Team roles that WorshipTools itself holds for that person, so nothing here is guessed. Every worship leader in a team is filled in; who actually leads is settled by the invite responses.",
+    "Team 1": [
+      { "person": "Florianne Reitsma", "roles": ["Piano", "Worship Leader", "Zang"] },
+      { "person": "Anne-Laura Simon", "roles": ["Drums/Cajon", "Worship Leader", "Zang"] },
+      { "person": "Melenie van Dijk-Jobben ", "roles": ["Zang"] },
+      { "person": "Edith Van Dijk", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Wieteke Meijer", "roles": ["Piano", "Worship Leader", "Zang"] },
+      { "person": "Yoshi Van Dijk", "roles": ["Akoestische gitaar", "Drums/Cajon", "Piano", "Zang"] }
+    ],
+    "Team 2": [
+      { "person": "Jan Peter Kelder", "roles": ["Piano", "Worship Leader"] },
+      { "person": "Henk Kelder", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Natasja Kelder", "roles": ["Zang"] },
+      { "person": "Jiska Kroese", "roles": ["Zang"] }
+    ],
+    "Team 3": [
+      { "person": "Mark Dollekamp", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Wouter van der Toorren", "roles": ["Piano"] },
+      { "person": "Wendy Lohuis", "roles": ["Akoestische gitaar", "Zang"] },
+      { "person": "Khanh Ly", "roles": ["Viool", "Zang"] },
+      { "person": "Danila Veldman", "roles": ["Zang"] },
+      { "person": "Elianne Elbertsen", "roles": ["Zang"] },
+      { "person": "J.T. De Haan", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Joanne de Haan", "roles": ["Piano", "Worship Leader", "Zang"] },
+      { "person": "Noraly van der Toorren", "roles": ["Piano"] }
+    ]
+  },
+
+  "service_accounts": [
+    {
+      "person": "Media PC EGH",
+      "team": "Tech Team",
+      "role": "Media",
+      "when": "always"
+    },
+    {
+      "person": "Teams Worship",
+      "team": "Worship Team",
+      "role": "Team",
+      "when": "always"
+    },
+    {
+      "person": "Ministry Team",
+      "team": "Ministry",
+      "role": "Ministry",
+      "when": {
+        "column": "Ministry team",
+        "truthy": ["ja", "optioneel"],
+        "falsy": ["-", ""]
+      }
+    }
+  ]
+}

@@ -337,11 +337,75 @@ Toont de volledige ruwe Firestore-structuur van een dienst (velden, cue-types, s
 
 ---
 
+### Rooster aanmaken vanuit XLSX
+
+```bash
+# Tabbladen tonen met datumbereik en welke sheet de standaard is
+nix develop --command python roster_from_xlsx.py --list-sheets "Sprekersrooster EGH.xlsx"
+
+# Standaard: sheet "Rooster <huidig jaar>", datums vanaf vandaag
+nix develop --command python roster_from_xlsx.py "Sprekersrooster EGH.xlsx"
+
+# Specifieke sheet en periode
+nix develop --command python roster_from_xlsx.py "Sprekersrooster EGH.xlsx" \
+    --sheet "Rooster 2027" --from 2027-01-01 --to 2027-03-31 --dry-run
+
+# Ontbrekende namen opsporen (werkt zonder token)
+nix develop --command python roster_from_xlsx.py "Sprekersrooster EGH.xlsx" --report-unknown
+```
+
+Converteert een roostersheet naar een JSON-bestand dat `assign_service.py` kan verwerken.
+Het script leest alleen (service-lookup + ledenlijst); al het schrijven blijft bij
+`assign_service.py`.
+
+Alle roosterjargon wordt via `mapping.json` opgelost. Onbekende namen komen als
+`"NOT_FOUND: <celwaarde>"` in de output plus een waarschuwing — er wordt nooit gegokt.
+Bekende placeholders (`ntb`, `?`, `-`) leveren een lege `persons` op, dus geen planning.
+Een onbekende **spreker** is de uitzondering: die wordt op het account `Externe Spreker`
+gezet, want externe sprekers zijn geen leden. De echte naam blijft in de servicenaam staan.
+
+**Opties**
+
+| Optie | Betekenis |
+|-------|-----------|
+| `--list-sheets` | Tabbladen tonen met rijen, datumbereik en de standaardkeuze |
+| `--sheet NAAM` | Sheet kiezen (standaard: `Rooster <huidig jaar>`) |
+| `--from` / `--to` | Datumbereik begrenzen (standaard: vanaf vandaag) |
+| `--mapping PAD` | Ander mappingbestand (standaard `mapping.json`) |
+| `--out PAD` | Ander uitvoerbestand |
+| `--dry-run` | JSON naar stdout, geen bestand schrijven |
+| `--report-unknown` | Stubs printen voor onbekende namen; werkt offline |
+
+**mapping.json**
+
+| Sectie | Inhoud |
+|--------|--------|
+| `columns` | Per roosterkolom: team + rol, scheidingstekens, notitie-volgorde. `Video Regie` is positioneel (eerste naam = Regie video, tweede = Camera Operator). `Muziek ondersteuning` staat op `forbidden`: een gevulde cel geeft een waarschuwing. Een kolom kan een `fallback`-persoon opgeven — `Spreker` valt terug op `Externe Spreker` |
+| `people` | Sleutel = exacte WorshipTools-naam, met `aliases` zoals ze in het rooster staan. `columns` beperkt een alias tot bepaalde kolommen — zo is `Henk` in `LVD` Henk van Dijk en in de muziekkolom Henk Kelder |
+| `teams` | Team 1/2/3 met per lid de rollen die ze in dat team vervullen. De rollen komen uit de permanente Worship Team-rollen die WorshipTools zelf per persoon bijhoudt; staan er meerdere worship leaders in een team, dan worden ze allemaal ingepland en bepalen de invite-antwoorden wie leidt |
+| `service_accounts` | Accounts die altijd (`Media PC EGH`, `Teams Worship`) of voorwaardelijk (`Ministry Team` bij `JA`/`optioneel`) worden ingepland |
+| `placeholders` | Celwaarden die "nog niemand" betekenen |
+
+Het script valideert bij elke run elke naam in `people` tegen de ledenlijst en stopt vóór
+het schrijven als er één niet klopt (hoofdletters, diakrieten, apostrof `'` vs `’`).
+Voorloop- en achterloopruimte wordt daarbij genegeerd: WorshipTools bewaart bijvoorbeeld
+`van Dijk-Jobben ` met een spatie erachter, en het script zet in de output automatisch de
+exacte spelling van de API zodat `assign_service.py` de persoon vindt.
+
+Onderhoudslus bij een nieuwe naam in het rooster:
+
+```bash
+nix develop --command python roster_from_xlsx.py "Sprekersrooster EGH.xlsx" --report-unknown
+# → stubs kopiëren naar de "people" sectie van mapping.json, naam invullen
+```
+
+---
+
 ### Rooster aanmaken vanuit CSV
 
 ```bash
-nix develop --command python create_roster_json.py <roster.csv>
-nix develop --command python create_roster_json.py <roster.csv> --dry-run
+nix develop --command python roster_from_csv.py <roster.csv>
+nix develop --command python roster_from_csv.py <roster.csv> --dry-run
 ```
 
 Converteert een EGH-rooster CSV naar een JSON-bestand (`<roster.json>`) dat `assign_service.py` kan verwerken. Zoekt service-IDs op via de API op basis van datum.
@@ -364,7 +428,10 @@ Converteert een EGH-rooster CSV naar een JSON-bestand (`<roster.json>`) dat `ass
 | `assignments.example.json` | Voorbeeldinvoer voor `assign_service.py` |
 | `copy_service.py` | Kopieert een dienst (met items) naar een nieuwe datum |
 | `create_service.py` | Maakt lege diensten aan voor opgegeven datums |
-| `create_roster_json.py` | Converteert EGH-rooster CSV naar JSON voor `assign_service.py` |
+| `roster_from_xlsx.py` | Converteert een roostersheet uit XLSX naar JSON voor `assign_service.py` |
+| `mapping.json` | Namen, teams, kolomsemantiek en service-accounts voor `roster_from_xlsx.py` |
+| `reference-rooster-2026-05.json` | Referentie-uitvoer (mei 2026) om `roster_from_xlsx.py` tegen te controleren |
+| `roster_from_csv.py` | Converteert EGH-rooster CSV naar JSON voor `assign_service.py` |
 | `apply_example_order.py` | Schrijft orde uit `order_template.json` naar meerdere diensten |
 | `order_template.json` | Opgeslagen orde-template (Firestore `data`-veld) *(niet in git)* |
 | `inspect_service.py` | Toont ruwe Firestore-structuur van een dienst |
