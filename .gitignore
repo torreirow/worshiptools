@@ -1,0 +1,18 @@
+token.txt
+auth_state.json
+config.py
+order_template.json
+__pycache__/
+*.pyc
+.~lock.*#
+
+# Go build artifacts (binaries named after cmd/ dirs)
+/wst-spike
+/wst
+
+# nix build output symlink
+/result
+
+# roosterbron en -uitvoer: verandert elke roosterronde, niet versioneren
+Sprekersrooster EGH.xlsx
+Sprekersrooster EGH.json

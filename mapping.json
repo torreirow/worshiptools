@@ -1,0 +1,198 @@
+{
+  "_comment": "Maps EGH roster shorthand (Sprekersrooster EGH.xlsx) to exact WorshipTools names, teams and roles. Consumed by roster_from_xlsx.py. Person keys must match WorshipTools 'firstName lastName' exactly; roster_from_xlsx.py validates them against GET /account/{id}/people on every run.",
+
+  "columns": {
+    "Muziek Leiding / Aanspreekpunt": {
+      "kind": "team"
+    },
+    "Muziek ondersteuning": {
+      "kind": "forbidden",
+      "_comment": "Procedure: this column is not used. A non-empty value produces a warning."
+    },
+    "Spreker": {
+      "kind": "persons",
+      "team": "Leiding & Woord",
+      "role": "Spreker",
+      "split": "&/",
+      "fallback": "Externe Spreker",
+      "_comment": "External speakers are legitimately not members. An unresolved value is assigned to the 'Externe Spreker' account instead of becoming NOT_FOUND; the actual name stays visible in service_name."
+    },
+    "LVD": {
+      "kind": "persons",
+      "team": "Leiding & Woord",
+      "role": "Leiding van dienst",
+      "split": "&/"
+    },
+    "Geluid": {
+      "kind": "persons",
+      "team": "Tech Team",
+      "role": "Audio",
+      "split": "/"
+    },
+    "Scherm": {
+      "kind": "persons",
+      "team": "Tech Team",
+      "role": "Media",
+      "split": "/"
+    },
+    "Video Regie": {
+      "kind": "positional",
+      "team": "Tech Team",
+      "split": "/",
+      "roles": ["Regie video", "Camera Operator"],
+      "_comment": "Position matters: first name is Regie video, second is Camera Operator. Changing this list changes the roles."
+    },
+    "Ministry team": {
+      "kind": "flag"
+    },
+
+    "Dienst": { "kind": "note", "order": 10 },
+    "Onderwerp ": { "kind": "note", "order": 20 },
+    "Projectcollecte voor:": { "kind": "note", "order": 30, "prefix": "Projectcollecte: " },
+    "Directe Bijzonderheden": { "kind": "note", "order": 90 },
+    "Indirecte bijzonderheden": { "kind": "note", "order": 91 }
+  },
+
+  "placeholders": [
+    "ntb",
+    "n.t.b.",
+    "ntb?",
+    "nog niet bekend",
+    "?",
+    "-",
+    "x",
+    "onbekend",
+    "geen spreker"
+  ],
+
+  "people": {
+    "Lid 03": { "aliases": ["Lid 03", "Lid 03"] },
+    "Lid 05": { "aliases": ["Lid 05"] },
+    "Lid 06": { "aliases": ["Lid 06", "Lid 06", "Lid 06"] },
+    "Lid 07": { "aliases": ["Lid 07"] },
+    "Lid 09": { "aliases": ["Lid 09"] },
+    "Lid 10": { "aliases": ["Lid 10"] },
+    "Lid 11": { "aliases": ["Lid 11"] },
+    "Lid 12": { "aliases": ["Lid 12", "Danilla", "Lid 12"] },
+    "Lid 13": { "aliases": ["Lid 13"] },
+    "Lid 14": { "aliases": ["Lid 14"] },
+    "Externe Spreker": {
+      "_comment": "Placeholder account used as the fallback for the Spreker column."
+    },
+    "Lid 15": { "aliases": ["Lid 15", "Floor"] },
+
+    "Lid 18": {
+      "aliases": ["Lid 17"],
+      "columns": ["LVD", "Spreker"],
+      "_comment": "Lid 17 in LVD/Spreker is Lid 18; Lid 17 in the music column is Lid 17."
+    },
+    "Lid 17": {
+      "aliases": ["Lid 17"],
+      "columns": ["Muziek Leiding / Aanspreekpunt"]
+    },
+
+    "Lid 19": { "aliases": ["Lid 19"] },
+    "Lid 20": { "aliases": ["Lid 20", "JT"] },
+    "Lid 21": { "aliases": ["Lid 21"] },
+    "Lid 22": {
+      "aliases": ["Lid 22", "Lid 22", "Lid 22"],
+      "_comment": "The roster spells this with three different i-characters; all are listed so none of them silently fails."
+    },
+    "Lid 23": { "aliases": ["Lid 23", "Lid 23"] },
+    "Lid 26": { "aliases": ["Lid 26", "Lid 26"] },
+    "Lid 27": { "aliases": ["Lid 27"] },
+    "Lid 28": { "aliases": ["Lid 28"] },
+    "Joshua EGH": { "aliases": ["Joshua"] },
+    "Lid 29": { "aliases": ["Lid 29", "Khan", "Lid 29"] },
+    "Lid 31": {
+      "aliases": ["Lid 31"],
+      "_comment": "Capital V in 'Van der Achternaam' — verified against the member list."
+    },
+    "Lid 33": { "aliases": ["Lid 33"] },
+    "Lid 34": { "aliases": ["Lid 34"] },
+    "Lid 35": { "aliases": ["Lid 35lo", "Lászlo", "Lid 35ló"] },
+    "Lid 36": { "aliases": ["Lid 36"] },
+    "Lid 37": { "aliases": ["Lid 37", "Lid 37"] },
+    "Lid 38": { "aliases": ["Lid 38"] },
+    "Lid 39 ": {
+      "aliases": ["Lid 39", "Lid 39"],
+      "_comment": "Spelled Lid 39, not Lid 39. WorshipTools stores lastName as 'van Achternaam ' with a trailing space. NOT FIXABLE FROM HERE: there is no verified write endpoint for member data, and only the member themselves can correct their own profile. Left as is on purpose. roster_from_xlsx.py matches on the stripped form and writes the exact API spelling, so this key may keep or drop the trailing space and either way it resolves."
+    },
+    "Lid 40": { "aliases": ["Lid 40", "Lid 40"] },
+    "Lid 42": { "aliases": ["Natasha", "Lid 42"] },
+    "Lid 44": { "aliases": ["Lid 44"] },
+    "Lid 46": {
+      "aliases": ["Lid 46", "Quinten"],
+      "_comment": "Two spaces between first and last name: WorshipTools stores stray whitespace in this name. Kept verbatim because validate_against_members only strips the ends, not the middle."
+    },
+    "Lid 47": {
+      "aliases": ["Lid 47"],
+      "_comment": "Apostrophe is ASCII ('), not U+2019 — verified against the member list. egh-rooster-2026-07.json in this repo uses the U+2019 variant and is wrong. Lookups normalise both, so the roster spelling does not matter."
+    },
+    "Lid 48": { "aliases": ["Lid 48"] },
+    "Lid 49": { "aliases": ["Lid 49", "Samuel"] },
+    "Lid 51": { "aliases": ["Lid 51"] },
+    "Lid 52": { "aliases": ["Lid 52"] },
+    "Lid 53": { "aliases": ["Lid 53"] },
+    "Lid 54": { "aliases": ["Lid 54"] },
+    "Lid 56": { "aliases": ["Lid 56"] },
+    "Lid 57": { "aliases": ["Lid 57"] },
+
+    "Media PC EGH": {},
+    "Teams Worship": {},
+    "Ministry Team": {}
+  },
+
+  "teams": {
+    "_comment": "Line-ups supplied by the roster owner on 2026-08-23. The roles per member are the permanent Worship Team roles that WorshipTools itself holds for that person, so nothing here is guessed. Every worship leader in a team is filled in; who actually leads is settled by the invite responses.",
+    "Team 1": [
+      { "person": "Lid 15", "roles": ["Piano", "Worship Leader", "Zang"] },
+      { "person": "Lid 03", "roles": ["Drums/Cajon", "Worship Leader", "Zang"] },
+      { "person": "Lid 13", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Lid 54", "roles": ["Piano", "Worship Leader", "Zang"] },
+      { "person": "Lid 57", "roles": ["Akoestische gitaar", "Drums/Cajon", "Piano", "Zang"] }
+    ],
+    "Team 2": [
+      { "person": "Lid 23", "roles": ["Piano", "Worship Leader"] },
+      { "person": "Lid 17", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Lid 42", "roles": ["Zang"] },
+      { "person": "Lid 27", "roles": ["Zang"] }
+    ],
+    "Team 3": [
+      { "person": "Lid 37", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Lid 56", "roles": ["Piano"] },
+      { "person": "Lid 53", "roles": ["Akoestische gitaar", "Zang"] },
+      { "person": "Lid 29", "roles": ["Viool", "Zang"] },
+      { "person": "Lid 12", "roles": ["Zang"] },
+      { "person": "Lid 14", "roles": ["Zang"] },
+      { "person": "Lid 20", "roles": ["Akoestische gitaar", "Worship Leader", "Zang"] },
+      { "person": "Lid 28", "roles": ["Piano", "Worship Leader", "Zang"] },
+      { "person": "Lid 44", "roles": ["Piano"] }
+    ]
+  },
+
+  "service_accounts": [
+    {
+      "person": "Media PC EGH",
+      "team": "Tech Team",
+      "role": "Media",
+      "when": "always"
+    },
+    {
+      "person": "Teams Worship",
+      "team": "Worship Team",
+      "role": "Team",
+      "when": "always"
+    },
+    {
+      "person": "Ministry Team",
+      "team": "Ministry",
+      "role": "Ministry",
+      "when": {
+        "column": "Ministry team",
+        "truthy": ["ja", "optioneel"],
+        "falsy": ["-", ""]
+      }
+    }
+  ]
+}

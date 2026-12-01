@@ -1,0 +1,54 @@
+[
+  {
+    "date": "2026-07-19",
+    "service_id": "5ecfa57d-a902-42a6-8dda-b9d98deabb2f",
+    "service_name": "Team 1 - Lid 08",
+    "notes": "Team 1\nZomervakantie",
+    "assignments": [
+      {
+        "team": "Leiding & Woord",
+        "role": "Leiding van dienst",
+        "persons": [
+          "Lid 40"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Audio",
+        "persons": [
+          "Lid 20"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Media",
+        "persons": [
+          "Lid 35"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Regie video",
+        "persons": [
+          "Lid 26"
+        ]
+      },
+      {
+        "team": "Tech Team",
+        "role": "Camera Operator",
+        "persons": [
+          "Lid 10"
+        ]
+      },
+      {
+        "team": "Worship Team",
+        "role": "Worship Leader",
+        "persons": [
+          "Lid 15",
+          "Lid 54",
+          "Lid 13"
+        ]
+      }
+    ]
+  }
+]
