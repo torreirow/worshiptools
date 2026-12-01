@@ -16,3 +16,6 @@ __pycache__/
 # roosterbron en -uitvoer: verandert elke roosterronde, niet versioneren
 Sprekersrooster EGH.xlsx
 Sprekersrooster EGH.json
+
+# echte mapping met persoonsnamen: lokaal houden
+mapping.json

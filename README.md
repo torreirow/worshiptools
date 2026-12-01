@@ -431,6 +431,14 @@ gezet, want externe sprekers zijn geen leden. De echte naam blijft in de service
 
 **mapping.json**
 
+De repository bevat `mapping.example.json` (geanonimiseerd). Kopieer die eenmalig naar
+`mapping.json`;
+Dat bestand staat in `.gitignore`, dus je echte namen blijven lokaal:
+
+```bash
+cp mapping.example.json mapping.json
+```
+
 | Sectie | Inhoud |
 |--------|--------|
 | `columns` | Per roosterkolom: team + rol, scheidingstekens, notitie-volgorde. `Video Regie` is positioneel (eerste naam = Regie video, tweede = Camera Operator). `Muziek ondersteuning` staat op `forbidden`: een gevulde cel geeft een waarschuwing. Een kolom kan een `fallback`-persoon opgeven — `Spreker` valt terug op `Externe Spreker` |
@@ -486,7 +494,7 @@ Converteert een EGH-rooster CSV naar een JSON-bestand (`<roster.json>`) dat `ass
 | `copy_service.py` | Kopieert een dienst (met items) naar een nieuwe datum |
 | `create_service.py` | Maakt lege diensten aan voor opgegeven datums |
 | `roster_from_xlsx.py` | Converteert een roostersheet uit XLSX naar JSON voor `assign_service.py` |
-| `mapping.json` | Namen, teams, kolomsemantiek en service-accounts voor `roster_from_xlsx.py` |
+| `mapping.example.json` | Namen, teams, kolomsemantiek en service-accounts voor `roster_from_xlsx.py` |
 | `reference-rooster-2026-05.json` | Referentie-uitvoer (mei 2026) om `roster_from_xlsx.py` tegen te controleren |
 | `Sprekersrooster EGH.xlsx` | Bronrooster *(niet in git — zelf downloaden naar de projectmap)* |
 | `roster_from_csv.py` | Converteert EGH-rooster CSV naar JSON voor `assign_service.py` |
